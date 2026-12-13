@@ -183,20 +183,27 @@ app.use(errorHandler);
 // ==================== START SERVER ====================
 
 // Khởi động Server
-app.listen(PORT, "0.0.0.0", () => {
-    console.log(`Server running at http://localhost:${PORT}`);
 
-    console.log(
-        "Akio backend v1.3.0 — API: sản phẩm, giỏ hàng, đơn hàng, tài khoản (đăng ký / đăng nhập)"
-    );
+// Khởi động Server khi chạy trực tiếp trên localhost
+if (require.main === module) {
+    app.listen(PORT, "0.0.0.0", () => {
+        console.log(`Server running at http://localhost:${PORT}`);
 
-    console.log(
-        "Thư mục web:",
-        path.resolve(__dirname, "..")
-    );
+        console.log(
+            "Akio backend v1.3.0"
+        );
 
-    console.log(
-        "Environment:",
-        isProduction ? "production" : "development"
-    );
-});
+        console.log(
+            "Thư mục web:",
+            path.resolve(__dirname, "..")
+        );
+
+        console.log(
+            "Environment:",
+            isProduction ? "production" : "development"
+        );
+    });
+}
+
+// Export Express App để Vercel sử dụng
+module.exports = app;
